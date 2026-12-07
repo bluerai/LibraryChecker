@@ -15,7 +15,7 @@ import { getToday } from './searchForBooks.js';
 let cronTab = readCronTab();
 
 function readCronTab() {
-  let cronFile = join(process.env.DATADIR, "config", "cron.json");
+  let cronFile = join(process.env.DATADIR, "cron.json");
   if (fs.existsSync(cronFile))
     return fs.readJsonSync(cronFile);
   else
@@ -24,7 +24,7 @@ function readCronTab() {
 
 export function writeToCronTab(jobName, cronTime, autoStart) {
   cronTab[jobName] = { cronTime, autoStart };
-  let cronFile = join(process.env.DATADIR, "config", "cron.json");
+  let cronFile = join(process.env.DATADIR, "cron.json");
   fs.writeJsonSync(cronFile, cronTab)
 }
 

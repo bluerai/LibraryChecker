@@ -71,8 +71,8 @@ app.use('/', protect, router);
 
 
 if (HTTPS_PORT >= 0) {
-  const keyfile = path.join(process.env.DATADIR, 'config', KEYFILE);
-  const certfile = path.join(process.env.DATADIR, 'config', CERTFILE);
+  const keyfile = path.join(process.env.DATADIR, '.secrets', KEYFILE);
+  const certfile = path.join(process.env.DATADIR, '.secrets', CERTFILE);
   if (fs.existsSync(keyfile) && fs.existsSync(certfile)) {
 
     //key + Cert vorhanden, also https, 

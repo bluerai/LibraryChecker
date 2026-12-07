@@ -7,7 +7,7 @@ import crypto from 'crypto';
 import { join } from 'path';
 import { log } from '../utils/log.js';
 
-const CHECKLIB_CONFIG = join(process.env.DATADIR, "config");
+const CHECKLIB_CONFIG = join(process.env.DATADIR, ".secrets");
 fs.ensureDirSync(CHECKLIB_CONFIG, (error, exists) => {
   if (error) { errorLogger(error); process.exit(1) }
 })
