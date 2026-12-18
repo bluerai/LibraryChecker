@@ -13,14 +13,12 @@ import { verifyAction, loginAction, protect } from './auth/index.js';
 
 const app = express();
 
-const HTTP_PORT = parseInt(process.env.HTTP_PORT) || 80;
 const HTTPS_PORT = parseInt(process.env.HTTPS_PORT) || 443;
 const KEYFILE = process.env.CHECKLIB_KEYFILE || 'server.key';
 const CERTFILE = process.env.CHECKLIB_CERTFILE || 'server.crt';
 
 // Konfiguration
 app.set('view engine', 'pug');
-
 
 app.set('views', path.join(path.resolve(), 'app', 'views'));
 app.use(express.static(path.join(path.resolve(), 'public')));
@@ -85,13 +83,6 @@ if (HTTPS_PORT >= 0) {
     });
   }
 }
-
-if (HTTP_PORT >= 0) {
-  app.listen(HTTP_PORT, () => {
-    log(`Http-Server is listening to http://${getLocalIp()}:${HTTP_PORT}`)
-  })
-}
-
 
 //==== Helper ================================================================
 
