@@ -17,6 +17,8 @@ ENV CHECKLIB_DATA=/home/node/data
 
 ENV LOGLEVEL=info
 
+ENV NODE_EXTRA_CA_CERTS=/home/node/data/lan-ca.crt
+
 HEALTHCHECK --interval=50m --timeout=5s --start-period=15s --retries=3 \
   CMD node -e "require('http').get('http://localhost:80/api/health', (r) => {r.statusCode === 200 ? process.exit(0) : process.exit(1)})"
 
