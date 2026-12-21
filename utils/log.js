@@ -10,7 +10,7 @@ const levels = ['error', 'warn', 'info', 'debug', 'silly'];
 
 const { combine, timestamp, printf, colorize, json, errors } = winston.format;
 
-const logdir = path.join(path.resolve(process.env.DATADIR || './data'), 'logs');
+const logdir = path.join(process.env.CHECKLIB_DATA, 'logs');
 const consoleSilent = (process.env.LOG_TO_CONSOLE === "false") ? true : false;
 const fileSilent = (process.env.LOG_TO_FILE === "true") ? false : true;
 

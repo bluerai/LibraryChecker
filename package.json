@@ -5,8 +5,8 @@
   "main": "server.js",
   "type": "module",
   "scripts": {
-    "start": "node --env-file=.env.dev server.js",
-    "dev": "nodemon --env-file=.env.dev server.js"
+    "start": "node --use-system-ca --env-file=.env.dev server.js",
+    "dev": "nodemon --use-system-ca --env-file=.env.dev server.js"
   },
   "dependencies": {
     "argon2": "^0.43.0",

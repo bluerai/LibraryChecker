@@ -7,13 +7,10 @@ import crypto from 'crypto';
 import { join } from 'path';
 import { log } from '../utils/log.js';
 
-const CHECKLIB_CONFIG = join(process.env.DATADIR, ".secrets");
-fs.ensureDirSync(CHECKLIB_CONFIG, (error, exists) => {
-  if (error) { errorLogger(error); process.exit(1) }
-})
+const secrets = join(process.env.CHECKLIB_SECRETS);
 
 export let JWT = {};
-const authfile = join(CHECKLIB_CONFIG, "jwt.json");
+const authfile = join(secrets, "jwt.json");
 try {
   if (fs.existsSync(authfile)) {
     JWT = fs.readJsonSync(authfile)
@@ -31,7 +28,7 @@ try {
 export const JWT_KEY = JWT.key;
 export const JWT_DURATION = JWT.duration;
 
-const USERSFILE = join(CHECKLIB_CONFIG, "users.json");
+const USERSFILE = join(secrets, "users.json");
 
 //==== Actions ==================================================
 

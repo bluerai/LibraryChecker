@@ -27,8 +27,6 @@ x erledigt
 - zurückgesetzt in die watchlist
 */
 
-const cassisRemoteAdr = process.env.CASSIS_REMOTE_ADR;
-
 const displayListTypes = {
   'watchlist': 'Merkliste',
   'reservations': 'Vormerkungen',
@@ -685,7 +683,7 @@ export async function itemAction(req, res) {
       }
     }
 
-    let cassisUrl = cassisRemoteAdr + encodeURIComponent(item.searchString);
+    let cassisUrl = process.env.CASSIS_SEARCH_URL + encodeURIComponent(item.searchString);
 
     let onlUrl;
     if (['HESS', 'DÜS', 'GOET'].includes(item.kennung)) {

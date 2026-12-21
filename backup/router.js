@@ -6,7 +6,7 @@ import { log } from '../utils/log.js';
 import { BackupService } from './model.js';
 
 const router = express.Router();
-const backupDir = process.env.CHECKLIB_BACKUPDIR || path.join(process.env.DATADIR, 'backup');
+const backupDir = process.env.CHECKLIB_BACKUPDIR;
 
 // Backup erstellen
 router.post('/', async (req, res) => {

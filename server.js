@@ -14,8 +14,6 @@ import { verifyAction, loginAction, protect } from './auth/index.js';
 const app = express();
 
 const HTTPS_PORT = parseInt(process.env.HTTPS_PORT) || 443;
-const KEYFILE = process.env.CHECKLIB_KEYFILE || 'server.key';
-const CERTFILE = process.env.CHECKLIB_CERTFILE || 'server.crt';
 
 // Konfiguration
 app.set('view engine', 'pug');
@@ -49,11 +47,11 @@ try {
   const result = await fetch(`${cassisUrl}/api/health`);
   const data = await result.json();
   if (data.healthy)
-    log(`Cassis host at "${cassisUrl}".`);
+    log(`Cassis server at "${cassisUrl}".`);
   else
-    throw new Error(`Cassis-Server not healthy.`)
+    throw new Error(`Cassis server not healthy.`)
 } catch (error) {
-  log.error(`Error accessing Cassis host:`, error);
+  log.error(`Error accessing Cassis server:`, error);
   process.exit(1);
 }
 
@@ -67,22 +65,17 @@ app.get('/api/health', healthAction);
 app.use('/api/backups', protect, backupRouter);
 app.use('/', protect, router);
 
+const keyfile = path.join(process.env.CHECKLIB_SECRETS, process.env.CHECKLIB_KEYFILE);
+const certfile = path.join(process.env.CHECKLIB_SECRETS, process.env.CHECKLIB_CERTFILE);
 
-if (HTTPS_PORT >= 0) {
-  const keyfile = path.join(process.env.DATADIR, '.secrets', KEYFILE);
-  const certfile = path.join(process.env.DATADIR, '.secrets', CERTFILE);
-  if (fs.existsSync(keyfile) && fs.existsSync(certfile)) {
+const options = {
+  key: fs.readFileSync(keyfile),
+  cert: fs.readFileSync(certfile),
+};
+https.createServer(options, app).listen(HTTPS_PORT, () => {
+  log(`Https-Server is listening to https://${getLocalIp()}:${HTTPS_PORT}`)
+});
 
-    //key + Cert vorhanden, also https, 
-    const options = {
-      key: fs.readFileSync(keyfile),
-      cert: fs.readFileSync(certfile),
-    };
-    https.createServer(options, app).listen(HTTPS_PORT, () => {
-      log(`Https-Server is listening to https://${getLocalIp()}:${HTTPS_PORT}`)
-    });
-  }
-}
 
 //==== Helper ================================================================
 
