@@ -69,7 +69,7 @@ if (messagingfile) {
     async _send(msg, title, prio, sound, userKey = "user") {
       const headers = { "Content-Type": "application/json" };
       const body = JSON.stringify({
-        token: this.cred.token,
+        token: process.env.PUSHOVER_TOKEN || this.cred.token,
         user: this.cred[userKey], // Verwende den übergebenen userKey (entweder "user" oder "admin")
         title: title,
         priority: prio,
